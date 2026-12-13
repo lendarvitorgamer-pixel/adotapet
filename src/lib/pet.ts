@@ -8,6 +8,11 @@ export type Pet = {
   date?: string;
   birth?: string;
   features?: string;
+  sex?: string;
+  tutor?: string;
+  city?: string;
+  id?: string;
+  coat?: string;
   zoom: number;
   x: number;
   y: number;
@@ -16,12 +21,17 @@ export const theo: Pet = {
   name: "Theo",
   family: "Pereira",
   species: "Cachorro",
-  photo: "/theo.webp",
+  photo: "/retrato.webp",
   color: "Verde",
   breed: "Sem raça definida (SRD)",
   date: "14/03/2023",
   birth: "18/01/2023 (estimativa)",
   features: "São Paulo • Pelagem caramelo",
+  sex: "Macho",
+  tutor: "Ana Pereira",
+  city: "São Paulo, SP",
+  id: "ATF 023 014",
+  coat: "Caramelo",
   zoom: 1,
   x: 50,
   y: 50,

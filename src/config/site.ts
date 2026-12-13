@@ -4,7 +4,7 @@ export const links = [
   ["O kit", "#kit"],
   ["Como funciona", "#como"],
   ["Dúvidas", "#duvidas"],
-  ["Criar RG", "#criar"],
+  ["Criar meu RG", "#criar"],
 ];
 export const info = {
   Suporte:
@@ -18,4 +18,6 @@ export const company = { email: "", phone: "", address: "", cnpj: "" };
 export const demo = "Demonstração • Compras e downloads ainda indisponíveis.";
 export const colors = ["Verde", "Azul", "Rosa"];
 export const species = ["Cachorro", "Gato", "Outro"];
-export const action = "Quero criar os documentos do meu pet";
+export const action = `Quero meu kit por ${price}`;
+export const testimonials: { name: string; text: string; photo?: string }[] =
+  [];

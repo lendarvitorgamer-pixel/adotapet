@@ -1,208 +1,165 @@
-import { Fragment, useState } from "react";
-import { Check, ZoomIn } from "lucide-react";
-import { docs, steps, included } from "../config/copy";
-import { action, demo, price } from "../config/site";
-import { examples, theo, type Pet } from "../lib/pet";
-import { checkout } from "../lib/checkout";
-import { Document, Photo } from "./Documents";
-import { CTA } from "./Intro";
-import { Options } from "./Generator";
-function List({ items }: { items: string[] }) {
-  return (
-    <ul>
-      {items.map((item) => (
-        <li key={item}>
-          <Check />
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
+import { Check, Download, FileText, ShoppingBag } from "lucide-react";
+import { docs, steps } from "../config/copy";
+import { testimonials, price, demo } from "../config/site";
+import { theo, examples } from "../lib/pet";
+import { Document, IdentityBack, Photo } from "./Documents";
+import { Expand, Buy, Offer, GalleryRail } from "./Actions";
 export function Showcase() {
-  const [color, setColor] = useState("Verde");
   return (
-    <section id="kit">
-      <div className="heading">
-        <h2>Olha tudo que vem no kit do seu pet</h2>
-        <p>
-          Você personaliza uma vez e recebe os oito documentos com os dados do
-          seu companheiro.
-        </p>
-      </div>
-      {docs.map(({ title, desc, label, items }, i) => (
-        <Fragment key={title}>
-          <article className={"product item" + i}>
-            <div className="wrap duo">
-              <div className="display">
-                <Document index={i} pet={i === 1 ? { ...theo, color } : theo} />
-                {i === 1 && <Options value={color} change={setColor} />}
-              </div>
-              <div>
-                <div className="script">
-                  {i === 0
-                    ? "Um pedacinho da história de vocês"
-                    : label.toLocaleLowerCase("pt-BR")}
-                </div>
-                <h3>{title}</h3>
-                <p>{desc}</p>
-                <List items={items} />
-                {i === 4 && (
-                  <small>
-                    Material complementar de organização. Não substitui a
-                    documentação emitida pelo médico-veterinário.
-                  </small>
-                )}
-                {i === 5 && (
-                  <small>
-                    QR Code demonstrativo. A página de contato ainda não está
-                    disponível.
-                  </small>
-                )}
-                {i === 7 && <CTA>Quero os 8 documentos por {price}</CTA>}
-              </div>
+    <section id="kit" className="wrap section">
+      <h2>O que vem no kit?</h2>
+      <p>
+        Você cadastra seu pet uma única vez e recebe os 8 documentos
+        personalizados.
+      </p>
+      <div className="gridDocs">
+        {docs.map(({ label, items }, index) => (
+          <article key={label}>
+            <Expand
+              label={"Ampliar " + label}
+              extra={index === 0 ? <IdentityBack pet={theo} /> : null}
+            >
+              <Document index={index} />
+            </Expand>
+            <div>
+              <h3>{label}</h3>
+              <ul>
+                {items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              {index === 5 && (
+                <small>QR demonstrativo • Contato ainda inativo</small>
+              )}
             </div>
           </article>
-          {i === 2 && (
-            <div className="bridge">
-              <h3>Já imaginou esses documentos com a carinha do seu pet?</h3>
-              <CTA>Quero ver como fica</CTA>
-              <small>Prévia gratuita • Kit completo por {price}</small>
-            </div>
-          )}
-        </Fragment>
-      ))}
+        ))}
+      </div>
+      <Buy />
     </section>
   );
 }
-export function Safety() {
+const scenes = [
+  ["RG de Theo", "cena0", 0],
+  ["Certidão emoldurada", "cena1", 1],
+  ["RG na carteira", "cena2", 0],
+  ["Caderneta de Chico", "cena3", 4],
+  ["Tag na coleira", "collar", 5],
+  ["Kit para imprimir", "cena0", 6],
+  ["RG em mãos", "cena6", 0],
+  ["Certidão de Chico", "cena7", 2],
+] as const;
+export function Gallery() {
   return (
-    <section className="dark">
-      <div className="wrap duo blockSpace">
-        <div className="safety">
-          <img src="/collar.webp" alt="Coleira verde" loading="lazy" />
-          <Document index={5} />
-          <div className="phone">
-            <Photo pet={theo} />
-            <b>Theo Pereira</b>Canino • SRD<span>Contatar tutor</span>
-            <small>Demonstração</small>
+    <>
+      {testimonials.length > 0 && (
+        <section className="wrap section">
+          <h2>Veja o que dizem os tutores que já fizeram o kit</h2>
+          <div className="rail">
+            {testimonials.map((t) => (
+              <blockquote key={t.name}>
+                {t.photo && <img loading="lazy" alt="" src={t.photo} />}
+                {t.text}
+                <cite>{t.name}</cite>
+              </blockquote>
+            ))}
           </div>
-        </div>
-        <div>
-          <h2>Uma ajudinha para ele voltar pra casa</h2>
-          <p>Imagine que alguém encontra seu pet na rua.</p>
-          <p>
-            Ao escanear o QR Code da coleira, essa pessoa poderá ver as
-            informações que você autorizou e entrar em contato com a sua
-            família.
-          </p>
-          <ol>
-            <li>Personalize a identificação.</li>
-            <li>Imprima e coloque a tag na coleira.</li>
-            <li>Quem encontrar seu pet poderá consultar seus contatos.</li>
-          </ol>
-          <small>
-            A tag funciona mediante leitura do QR Code. Não possui rastreamento
-            por GPS.
-          </small>
-          <b>Exemplo visual • QR Code e contato ainda inativos.</b>
-        </div>
-      </div>
-    </section>
-  );
-}
-export function Gallery({ show }: { show: (p: Pet) => void }) {
-  return (
-    <section className="mint blockSpace">
-      <div className="wrap">
-        <div className="heading">
-          <h2>Cada pet tem uma história</h2>
-          <p>Conheça alguns exemplos de como os documentos podem ficar.</p>
-        </div>
-        <div className="gallery">
-          {examples.map((p) => (
-            <button
-              key={p.name}
-              onClick={() => show(p)}
-              aria-label={"Ampliar RG de " + p.name}
-            >
-              <Photo pet={p} />
-              <Document pet={p} />
-              <b>
-                {p.name} {p.family} <ZoomIn size={18} />
-              </b>
-            </button>
+        </section>
+      )}
+      <section className="wrap gallery">
+        <h2>Olha como ficam os documentos!</h2>
+        <p>Exemplos ilustrativos • Toque para ampliar</p>
+        <GalleryRail>
+          {scenes.map(([label, photo, index], i) => (
+            <Expand label={label} key={label}>
+              <div className={"scene s" + i}>
+                <img alt={label} src={"/" + photo + ".webp"} loading="lazy" />
+                <Document
+                  index={index}
+                  pet={i === 3 || i === 7 ? examples[2] : theo}
+                />
+                {i === 5 && (
+                  <>
+                    <Document index={1} />
+                    <Document />
+                  </>
+                )}
+              </div>
+            </Expand>
           ))}
-        </div>
-      </div>
-    </section>
+        </GalleryRail>
+      </section>
+    </>
   );
 }
 export function Steps() {
   return (
-    <section id="como" className="wrap blockSpace text-center">
-      <h2>É só escolher a foto. O resto é bem simples.</h2>
+    <section id="como" className="section wrap">
+      <h2>Veja como é simples!</h2>
+      <p>
+        Você preenche os dados uma única vez e nós preparamos os oito
+        documentos.
+      </p>
       <div className="steps">
         {steps.map(([title, desc], i) => (
-          <div key={title}>
-            <div className="sample">
+          <article key={title}>
+            <div className="screen" aria-hidden>
               {i === 0 ? (
-                <figure>
-                  <Photo pet={theo} />
-                  <figcaption>Theo Pereira</figcaption>
-                </figure>
+                <>
+                  <ShoppingBag /> Kit completo
+                  <hr />
+                  RG + Certidão + 6 bônus<b>Total　{price}</b>
+                </>
               ) : i === 1 ? (
-                <Document preview />
+                <>
+                  <Photo pet={theo} />
+                  <b>Theo Pereira</b>
+                  <span>Vira-lata caramelo</span>
+                </>
               ) : (
-                <div className="mini">
-                  <Document index={0} />
-                  <Document />
-                </div>
+                <>
+                  <FileText /> Documentos de Theo
+                  <hr />8 arquivos PDF
+                  <b>
+                    <Download size={14} /> Baixar kit
+                  </b>
+                </>
               )}
             </div>
-            <h3>{title}</h3>
-            <p>{desc}</p>
-          </div>
+            <div>
+              <h3>
+                {i + 1}. {title}
+              </h3>
+              <p>{desc}</p>
+            </div>
+          </article>
         ))}
       </div>
-      <CTA>Começar agora</CTA>
+      <Buy />
       <small>{demo}</small>
     </section>
   );
 }
-export function Offer({ pet, show }: { pet: Pet | null; show: () => void }) {
+export function Pricing() {
   return (
-    <section id="oferta" className="mint blockSpace">
-      <div className="wrap offer">
-        <h2>
-          {pet ? (
-            "Os documentos do " + pet.name + " estão quase prontos!"
-          ) : (
-            <>
-              Ele já faz parte da sua família.
-              <br />
-              Agora só falta o documento.
-            </>
-          )}
-        </h2>
-        <p>Personalize o kit completo com a foto e os dados do seu pet.</p>
-        <div className="duo">
-          <div className="bundle">
-            {docs.map((d, i) => (
-              <Document key={d.title} index={i} pet={pet || theo} />
-            ))}
-          </div>
-          <List items={included} />
-        </div>
-        <div className="price">
-          Kit completo por apenas<strong>{price}</strong>Pagamento único.
-        </div>
-        <button className="cta" onClick={() => checkout(pet, show)}>
-          {action}
-        </button>
-        <small>Entrega digital • Acesso após confirmação do pagamento</small>
-        <b>{demo}</b>
+    <Offer>
+      <p>RG personalizado, certidão de adoção e mais 6 bônus.</p>
+      <ul>
+        {docs.map(({ label }, i) => (
+          <li key={label}>
+            <Check />
+            {i < 2 ? <strong>{label}</strong> : label}
+          </li>
+        ))}
+      </ul>
+      <p>
+        Um único cadastro • Arquivos digitais em PDF
+        <br />
+        Prontos para impressão • Sem mensalidade
+      </p>
+      <div className="cost">
+        Kit completo por <strong>{price}</strong>
       </div>
-    </section>
+    </Offer>
   );
 }

@@ -1,4 +1,3 @@
-import "@fontsource-variable/nunito/index.css";
 import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource-variable/caveat/index.css";
 import "@fontsource-variable/playfair-display/index.css";

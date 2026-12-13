@@ -1,5 +1,8 @@
 import type { Pet } from "./pet";
-export function checkout(pet: Pet | null, showDemo: () => void) {
-  if (pet) showDemo();
-  else location.hash = "criar";
+import { demo } from "../config/site";
+export function checkout(pet: Pet | null) {
+  return {
+    title: pet ? "Kit de " + pet.name : "Kit de documentos",
+    message: demo + " Você já pode experimentar o RG gratuitamente.",
+  };
 }
