@@ -4,9 +4,9 @@ import dynamic from "next/dynamic";
 import { Menu, X, ArrowRight, ZoomIn } from "lucide-react";
 import { checkout } from "../lib/checkout";
 import { track } from "../lib/analytics";
-import { theo, type Pet } from "../lib/pet";
+import type { Pet } from "../lib/pet";
 import { action, price } from "../config/site";
-import { Bundle, Document, IdentityBack } from "./Documents";
+import { Bundle } from "./Documents";
 const Editor = dynamic(() => import("./Generator").then((m) => m.Generator), {
   loading: () => <p role="status">Abrindo a prévia…</p>,
 });
@@ -164,74 +164,14 @@ export function Offer({ children }: { children: React.ReactNode }) {
   );
 }
 export function Preview() {
-  const { save, pet } = useContext(Order);
-  const [ready, set] = useState(false);
-  const editor = useRef<HTMLDialogElement>(null);
-  function open() {
-    set(true);
-    editor.current?.showModal();
-  }
-  useEffect(() => {
-    function follow() {
-      if (location.hash === "#criar") open();
-    }
-    function handleLink(event: MouseEvent) {
-      if (
-        event.defaultPrevented ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.shiftKey ||
-        event.altKey
-      )
-        return;
-      if (
-        event.target instanceof Element &&
-        event.target.closest('a[href="#criar"]')
-      ) {
-        event.preventDefault();
-        open();
-      }
-    }
-    follow();
-    document.addEventListener("click", handleLink);
-    window.addEventListener("hashchange", follow);
-    return () => {
-      document.removeEventListener("click", handleLink);
-      window.removeEventListener("hashchange", follow);
-    };
-  }, []);
+  const { save } = useContext(Order);
   return (
     <section id="criar">
-      <div className="wrap split">
-        <div className="samples" aria-hidden="true">
-          <IdentityBack pet={theo} />
-          <Document pet={theo} />
-        </div>
-        <div>
-          <h2>Como ficaria o RG do seu pet?</h2>
-          <p>Experimente com a foto dele e o sobrenome da sua família.</p>
-          <button className="cta" onClick={open}>
-            {pet ? "Rever meu RG" : "Criar prévia grátis"}{" "}
-            <ArrowRight size={18} />
-          </button>
-        </div>
+      <div className="wrap">
+        <h2>Como ficaria o RG do seu pet?</h2>
+        <p>Escolha uma foto e experimente gratuitamente.</p>
+        <Editor save={save} />
       </div>
-      <dialog
-        ref={editor}
-        aria-label="Prévia gratuita do RG"
-        className="editor"
-        onClose={() => {
-          if (location.hash === "#criar")
-            history.replaceState(
-              history.state,
-              "",
-              location.pathname + location.search,
-            );
-        }}
-      >
-        <Close />
-        {ready && <Editor save={save} />}
-      </dialog>
     </section>
   );
 }

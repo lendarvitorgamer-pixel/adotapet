@@ -131,7 +131,9 @@ function Identity({ pet: p }: Props) {
         <span>{p.id || "PRÉVIA"}</span>
       </div>
       <div className="proof">
-        <Photo pet={p} />
+        <div className="rgPhoto">
+          <Photo pet={p} />
+        </div>
         <div className="ink">
           <img src="/impressao.webp" alt="Impressão simbólica de patinha" />
           <span>Pata direita</span>

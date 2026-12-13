@@ -477,6 +477,9 @@ form > small {
   display: block;
   margin-top: 10px;
 }
+.done .live {
+  margin-inline: auto;
+}
 .done {
   display: block;
   max-width: 460px;
@@ -743,7 +746,9 @@ body > footer small {
   }
   .live {
     order: -1;
-    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 2;
     padding: 8px;
     background: var(--soft);
   }
@@ -940,53 +945,6 @@ body > footer small {
 .stage:before {
   bottom: 10%;
 }
-.samples {
-  position: relative;
-  width: 88%;
-  max-width: 430px;
-  aspect-ratio: 2;
-  margin: auto;
-}
-.samples .paper {
-  position: absolute;
-  width: 68%;
-  right: 0;
-  transform: rotate(6deg);
-}
-.samples .paper:last-child {
-  left: 0;
-  bottom: 0;
-  transform: rotate(-5deg);
-}
-#criar .split {
-  align-items: center;
-  gap: 28px;
-  text-align: center;
-}
-#criar .split p {
-  margin: 12px auto 20px;
-  max-width: 380px;
-}
-.editor {
-  width: min(95%, 930px);
-  max-height: 94dvh;
-  padding: 42px 16px 16px;
-  background: var(--soft);
-  overscroll-behavior: contain;
-}
-.editor:has(.done) {
-  width: min(95%, 520px);
-  background: white;
-}
-.editor .close {
-  z-index: 3;
-}
-.editor form {
-  text-align: left;
-}
-.editor .live {
-  background: transparent;
-}
 .sides {
   display: flex;
   justify-content: center;
@@ -1018,20 +976,14 @@ body > footer small {
   }
 }
 @media (max-width: 760px) {
-  .editor {
-    padding: 37px 6px 8px;
-  }
-  .editor .builder form {
-    padding: 10px;
-  }
   .done .cta {
     font-size: 15px;
     padding: 12px 8px;
   }
-  .editor .live > p {
+  .done .live > p {
     margin: 9px 0;
   }
-  .editor .live h3 {
+  .done .live h3 {
     font-size: 21px;
   }
 }

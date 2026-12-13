@@ -108,7 +108,7 @@ export function Generator({ save }: { save: (pet: Pet | null) => void }) {
           track("PreviewGenerated");
           requestAnimationFrame(() => {
             result.current?.focus({ preventScroll: true });
-            result.current?.closest("dialog")?.scrollTo(0, 0);
+            result.current?.scrollIntoView({ block: "center" });
           });
         }}
       >
@@ -167,7 +167,7 @@ export function Generator({ save }: { save: (pet: Pet | null) => void }) {
         </fieldset>
         {pet.photo && (
           <div className="adjust">
-            {(["zoom", "x", "y"] as const).map((key, i) => (
+            {(["zoom", "y", "x"] as const).map((key, i) => (
               <label key={key}>
                 {["Zoom", "Horizontal", "Vertical"][i]}
                 <input
@@ -175,8 +175,12 @@ export function Generator({ save }: { save: (pet: Pet | null) => void }) {
                   min={i ? 0 : 1}
                   max={i ? 100 : 4}
                   step={i ? 1 : 0.01}
-                  value={pet[key]}
-                  onChange={(e) => update({ [key]: +e.target.value })}
+                  value={key === "y" ? 100 - pet.y : pet[key]}
+                  onChange={(e) => {
+                    const value = e.target.valueAsNumber;
+                    // A foto gira 90° no RG. Os controles seguem os eixos da tela.
+                    update({ [key]: key === "y" ? 100 - value : value });
+                  }}
                 />
               </label>
             ))}
@@ -223,7 +227,7 @@ export function Generator({ save }: { save: (pet: Pet | null) => void }) {
                 flip(false);
                 finish(false);
                 requestAnimationFrame(() =>
-                  result.current?.closest("dialog")?.scrollTo(0, 0),
+                  document.getElementById("criar")?.scrollIntoView(),
                 );
               }}
             >
