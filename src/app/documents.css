@@ -1,0 +1,299 @@
+.paper {
+  container-type: inline-size;
+  width: 100%;
+  position: relative;
+  line-height: 1.1;
+  text-align: center;
+  letter-spacing: 0;
+  color: var(--doc);
+  font-weight: 500;
+  --doc: #065340;
+  --base: #e0ecd5;
+}
+.Azul {
+  --base: #dbeef9;
+  --doc: #194f82;
+}
+.Rosa {
+  --base: #ffe2e9;
+  --doc: #883355;
+}
+.paper2 {
+  --doc: #115467;
+  --base: #d3ebef;
+}
+.paper4 {
+  --base: white;
+}
+.paper7 {
+  --base: #ffe8bd;
+  --doc: #633d24;
+}
+.paper > div {
+  position: relative;
+  background:
+    repeating-radial-gradient(
+      ellipse at 50% 70%,
+      transparent 0 1.1cqw,
+      #9774420e 1.2cqw 1.4cqw
+    ),
+    var(--base);
+  box-shadow:
+    0 2cqw 4cqw #47200338,
+    0 0.6cqw 0.6cqw #47200333;
+  transition: background-color 0.3s;
+  border: 0.45cqw solid #ffffffab;
+  font-size: 3.4cqw;
+}
+.paper .certificate {
+  aspect-ratio: 0.735;
+  background:
+    linear-gradient(123deg, #f8e8d3, transparent 55%, #eddbc3), #fff7e8;
+  font:
+    500 4.45cqw/1.25 Georgia,
+    serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3.2cqw;
+  padding: 7cqw;
+  color: #073e36;
+}
+.certificate:before,
+.identity:before {
+  content: "";
+  position: absolute;
+  inset: 5cqw;
+  border: 0.95cqw double currentColor;
+  pointer-events: none;
+}
+.certificate b {
+  font: 900 3.35cqw var(--round);
+}
+.certificate h4 {
+  font:
+    750 10.8cqw/1.02 "Playfair Display Variable",
+    Georgia;
+  letter-spacing: -0.03em;
+  max-width: 95%;
+}
+.certificate p {
+  margin: 0;
+  max-width: 71cqw;
+  font-style: italic;
+  line-height: 1.28;
+  color: #221f1d;
+}
+.paper .signature {
+  display: block;
+  font-family: var(--hand);
+  line-height: 1.02;
+  font-weight: 600;
+  border-bottom: 0.28cqw solid currentColor;
+  max-width: 100%;
+  padding-bottom: 0.5cqw;
+}
+.certificate .signature {
+  width: 65cqw;
+}
+.corner {
+  position: absolute;
+  font-size: 6cqw;
+  line-height: 1;
+}
+.c0,
+.c1 {
+  top: 4cqw;
+}
+.c2,
+.c3 {
+  bottom: 4cqw;
+}
+.c0,
+.c2 {
+  left: 4cqw;
+  transform: rotate(-25deg);
+}
+.c1,
+.c3 {
+  right: 4cqw;
+  transform: rotate(25deg);
+}
+.certificate .corner {
+  font-size: 5cqw;
+  padding: 1.1cqw;
+  border: 1px solid;
+  border-radius: 50%;
+  background: #fff1de;
+}
+.seal,
+.ribbon {
+  background: var(--doc);
+  color: #fff5df;
+  font-size: 8cqw;
+  padding: 2.2cqw;
+  border-radius: 50%;
+  outline: 0.55cqw solid var(--doc);
+  outline-offset: 0.5cqw;
+}
+.ribbon {
+  background: var(--coral);
+  outline: none;
+  position: relative;
+  padding: 1.6cqw;
+  font-size: 6cqw;
+}
+.ribbon:before,
+.ribbon:after {
+  content: "";
+  position: absolute;
+  top: 30%;
+  left: -120%;
+  width: 120%;
+  height: 56%;
+  background: var(--coral);
+  clip-path: polygon(0 0, 100% 10%, 100% 100%, 0 95%, 18% 50%);
+}
+.ribbon:after {
+  left: 100%;
+  transform: scaleX(-1);
+}
+.flourish {
+  display: flex;
+  font-size: 6cqw;
+  gap: 2cqw;
+}
+.paper small {
+  font: 600 2.8cqw "DM Sans Variable";
+  margin: 0;
+}
+.certificate .portrait {
+  width: 23cqw;
+  border-radius: 50%;
+}
+.identity {
+  aspect-ratio: 1.55;
+  border-radius: 3.6cqw;
+  padding: 4cqw 7cqw;
+}
+.identity:before {
+  inset: 2.5cqw;
+  border-width: 0.33cqw;
+  border-radius: 2.4cqw;
+}
+.identity h4 {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  margin: auto;
+  width: 60%;
+  height: 8cqw;
+  background: var(--doc);
+  color: white;
+  border-radius: 8cqw;
+  font: 900 5.3cqw var(--round);
+}
+.details {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  margin-top: 3cqw;
+  gap: 3cqw;
+  color: #152d28;
+}
+.portrait {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: #c5d6b9;
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.details .portrait {
+  width: 34cqw;
+  aspect-ratio: 0.86;
+  flex: none;
+  border-radius: 3cqw;
+  border: 1cqw solid white;
+  outline: 0.3cqw solid var(--doc);
+}
+.fields {
+  width: 47cqw;
+  font-size: 2.65cqw;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.fields span {
+  display: block;
+  padding-top: 0.75cqw;
+  margin-right: 9cqw;
+  border-bottom: 0.23cqw solid #1b584159;
+}
+.fields b {
+  display: block;
+  font-size: 3.2cqw;
+}
+.identity small {
+  position: absolute;
+  bottom: 3.5cqw;
+  border: 0.25cqw solid;
+  border-radius: 4cqw;
+  padding: 0.1cqw 3cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.stamp {
+  position: absolute;
+  right: 4cqw;
+  bottom: 16cqw;
+  color: #eb7949;
+  padding: 1cqw;
+  border-radius: 50%;
+  border: 1cqw double;
+}
+.stamp svg {
+  width: 9cqw;
+  height: 9cqw;
+}
+.paper .tag {
+  aspect-ratio: 0.83;
+  border-radius: 40% 40% 48% 48%;
+  background: #ffedc5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqw;
+  border: 2cqw solid #c59341;
+  font-size: 6cqw;
+}
+.tag i {
+  width: 10cqw;
+  height: 10cqw;
+  border-radius: 100%;
+  background: #544839;
+}
+.tag svg {
+  width: 46cqw;
+  height: 46cqw;
+}
+.tag small {
+  font-size: 5cqw;
+}
+.identity .portrait img[src="/theo.webp"] {
+  transform: scale(1.15) !important;
+  transform-origin: 60% 0 !important;
+}
+.watermark {
+  position: absolute;
+  inset: 46% 0 auto;
+  transform: rotate(-22deg);
+  font: 1000 11cqw var(--round);
+  opacity: 0.12;
+  pointer-events: none;
+}
