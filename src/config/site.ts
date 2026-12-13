@@ -17,7 +17,6 @@ export const info = {
 export const company = { email: "", phone: "", address: "", cnpj: "" };
 export const demo = "Demonstração • Compras e downloads ainda indisponíveis.";
 export const colors = ["Verde", "Azul", "Rosa"];
-export const species = ["Cachorro", "Gato", "Outro"];
 export const action = `Quero meu kit por ${price}`;
 export const testimonials: { name: string; text: string; photo?: string }[] =
   [];

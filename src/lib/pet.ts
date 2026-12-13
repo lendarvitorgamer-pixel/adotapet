@@ -8,6 +8,10 @@ export type Pet = {
   date?: string;
   birth?: string;
   features?: string;
+  issued?: string;
+  origin?: string;
+  size?: string;
+  contact?: string;
   sex?: string;
   tutor?: string;
   city?: string;
@@ -27,6 +31,9 @@ export const theo: Pet = {
   date: "14/03/2023",
   birth: "18/01/2023 (estimativa)",
   features: "São Paulo • Pelagem caramelo",
+  issued: "16/03/2023",
+  origin: "São Paulo",
+  size: "Médio",
   sex: "Macho",
   tutor: "Ana Pereira",
   city: "São Paulo, SP",

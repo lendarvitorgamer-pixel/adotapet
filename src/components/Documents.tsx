@@ -1,3 +1,4 @@
+import { LockKeyhole } from "lucide-react";
 import { Heart, QrCode, Car, BriefcaseBusiness, Cross } from "lucide-react";
 import { theo, type Pet } from "../lib/pet";
 import { brand } from "../config/site";
@@ -64,62 +65,89 @@ function Fields({ rows }: { rows: [string, string | undefined][] }) {
     </dl>
   );
 }
-export function IdentityBack({ pet: p }: Props) {
+export function IdentityBack({
+  pet: p,
+  locked = false,
+}: Props & { locked?: boolean }) {
+  const rows: [string, string | undefined][] = [
+    ["Tutor", p.tutor],
+    ["Espécie", p.species],
+    ["Raça", p.breed],
+    ["Sexo", p.sex],
+    ["Nascimento", p.birth],
+    ["Pelagem", p.coat],
+    ["Cidade e estado", p.city],
+    ["Porte", p.size],
+    ["Naturalidade", p.origin],
+    ["Adoção", p.date],
+    ["Contato autorizado", p.contact],
+    ["Emissão", p.issued],
+  ];
   return (
     <div className="paper">
-      <div className="rg back">
-        <b>Registro de companhia</b>
-        <Fields
-          rows={[
-            ["Tutor", p.tutor],
-            ["Cidade", p.city],
-            ["Pelagem", p.coat],
-            ["Identificação", p.id],
-          ]}
-        />
-        <Paw />
-        <small>Documento pet recreativo • Sem validade oficial</small>
+      <div className={"rg back " + p.color + (locked ? " locked" : "")}>
+        <div className="strip">{brand}</div>
+        <div className="rgName">
+          <span>Nome completo</span>
+          <strong>{full(p)}</strong>
+        </div>
+        <dl>
+          {rows.map(([key, value]) => (
+            <div key={key}>
+              <dt>{key}</dt>
+              <dd>
+                {locked ? (
+                  <span className="placeholderLine" />
+                ) : (
+                  value || "Não informado"
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        {locked && (
+          <div className="veil">
+            <b>
+              <LockKeyhole /> Complete os dados após a compra
+            </b>
+            <span>Raça, nascimento, nome do tutor e muito mais.</span>
+          </div>
+        )}
+        <div className="strip">
+          {locked ? "Modelo do verso" : "Lei de muito amor"}
+        </div>
       </div>
     </div>
   );
 }
 function Identity({ pet: p }: Props) {
+  const signature = full(p);
   return (
     <div className={"rg " + p.color}>
-      <header>
+      <div className="strip">Carteira de identidade animal</div>
+      <div className="rgBrand">
         <Paw />
-        RG PET <span>Identidade animal</span>
-      </header>
-      <section>
+        {brand}
+        <span>{p.id || "PRÉVIA"}</span>
+      </div>
+      <div className="proof">
         <Photo pet={p} />
-        <div>
-          <span className="fieldName">Nome completo</span>
-          <b style={{ fontSize: (full(p).length > 26 ? 3.6 : 5.3) + "cqw" }}>
-            {full(p)}
-          </b>
-          <Fields
-            rows={[
-              [
-                "Espécie",
-                p.species === "Gato"
-                  ? "Felina"
-                  : p.species === "Cachorro"
-                    ? "Canina"
-                    : p.species,
-              ],
-              ["Sexo", p.sex],
-              ["Raça", p.breed],
-              ["Nascimento", p.birth],
-              ["Adoção", p.date],
-            ]}
-          />
+        <div className="ink">
+          <img src="/impressao.webp" alt="Impressão simbólica de patinha" />
+          <span>Pata direita</span>
         </div>
-      </section>
-      <footer>
-        {p.id || brand}
-        <Paw />
-        <small>Sem validade oficial</small>
-      </footer>
+      </div>
+      <div
+        className="autograph"
+        style={{
+          fontSize:
+            Math.min(8.6, Math.max(3.25, 135 / signature.length)) + "cqw",
+        }}
+      >
+        {signature}
+      </div>
+      <span className="caption">Assinatura do titular</span>
+      <div className="strip">RG Pet • Sem validade oficial</div>
     </div>
   );
 }
@@ -338,7 +366,7 @@ export function Bundle({ pet = theo }: { pet?: Pet }) {
       <Document index={1} pet={pet} />
       <Document index={4} pet={pet} />
       <Document index={5} pet={pet} />
-      <Document pet={pet} />
+      <Document pet={pet} preview={!pet.id} />
     </div>
   );
 }

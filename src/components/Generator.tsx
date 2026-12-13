@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
-import { Camera, Upload } from "lucide-react";
-import { colors, species, price } from "../config/site";
+import { Camera, Upload, LockKeyhole } from "lucide-react";
+import { colors, price } from "../config/site";
 import { type Pet } from "../lib/pet";
 import { track } from "../lib/analytics";
-import { Document, Paw } from "./Documents";
+import { Document, IdentityBack, Paw } from "./Documents";
 import { Buy } from "./Actions";
 
 export function Options({
@@ -35,13 +35,14 @@ export function Generator({ save }: { save: (pet: Pet | null) => void }) {
   const [pet, setPet] = useState<Pet>({
     name: "",
     family: "",
-    species: species[0],
+    species: "",
     photo: "",
     color: colors[0],
     x: 50,
     y: 50,
     zoom: 1,
   });
+  const [back, flip] = useState(false);
   const [done, finish] = useState(false);
   const [error, warn] = useState("");
   const [busy, loading] = useState(false);
@@ -106,19 +107,11 @@ export function Generator({ save }: { save: (pet: Pet | null) => void }) {
           finish(true);
           track("PreviewGenerated");
           requestAnimationFrame(() => {
-            result.current?.focus();
-            result.current?.scrollIntoView({ block: "center" });
+            result.current?.focus({ preventScroll: true });
+            result.current?.closest("dialog")?.scrollTo(0, 0);
           });
         }}
       >
-        <fieldset>
-          <legend>Quem vamos conhecer hoje?</legend>
-          <Options
-            items={species}
-            value={pet.species}
-            change={(species) => update({ species })}
-          />
-        </fieldset>
         <label>
           Como ele se chama?
           <input
@@ -139,64 +132,6 @@ export function Generator({ save }: { save: (pet: Pet | null) => void }) {
             onChange={(e) => update({ family: e.target.value })}
           />
         </label>
-        <label>
-          Raça
-          <input
-            list="racas"
-            placeholder="Ex.: Vira-lata caramelo"
-            maxLength={40}
-            value={pet.breed || ""}
-            onChange={(e) => update({ breed: e.target.value })}
-          />
-        </label>
-        <datalist id="racas">
-          {[
-            "Shih-tzu",
-            "Golden Retriever",
-            "Border Collie",
-            "Labrador",
-            "Poodle",
-            "Yorkshire",
-            "Vira-lata caramelo",
-            "Sem raça definida",
-            "Persa",
-            "Siamês",
-          ].map((r) => (
-            <option value={r} key={r} />
-          ))}
-        </datalist>
-        <details>
-          <summary>Adicionar mais detalhes</summary>
-          <label>
-            Sexo
-            <select
-              value={pet.sex || ""}
-              onChange={(e) => update({ sex: e.target.value })}
-            >
-              <option value="">Não informar</option>
-              <option>Macho</option>
-              <option>Fêmea</option>
-            </select>
-          </label>
-          <label>
-            Nascimento
-            <input
-              type="date"
-              onChange={(e) =>
-                update({ birth: e.target.value.split("-").reverse().join("/") })
-              }
-            />
-          </label>
-          <label>
-            Adoção
-            <input
-              type="date"
-              onChange={(e) =>
-                update({ date: e.target.value.split("-").reverse().join("/") })
-              }
-            />
-          </label>
-        </details>
         <fieldset disabled={busy}>
           <legend>Escolha sua foto favorita</legend>
           <input
@@ -250,7 +185,7 @@ export function Generator({ save }: { save: (pet: Pet | null) => void }) {
         {error && <p role="alert">{error}</p>}
         <button className="cta" disabled={busy}>
           <Paw />
-          Ver o RG do meu pet
+          Ver meu RG grátis
         </button>
         <small>Você pode experimentar gratuitamente antes de comprar.</small>
       </form>
@@ -260,22 +195,36 @@ export function Generator({ save }: { save: (pet: Pet | null) => void }) {
             Agora é {pet.name} {pet.family}!
           </h3>
         )}
-        <Document pet={pet} preview />
+        {done && (
+          <div className="sides">
+            <button aria-pressed={!back} onClick={() => flip(false)}>
+              Frente
+            </button>
+            <button aria-pressed={back} onClick={() => flip(true)}>
+              Verso <LockKeyhole size={14} />
+            </button>
+          </div>
+        )}
+        <div className="face" key={String(back)}>
+          {back ? (
+            <IdentityBack pet={pet} locked />
+          ) : (
+            <Document pet={pet} preview />
+          )}
+        </div>
         {done ? (
           <>
-            <p>Olha como ficou o RG com o sobrenome da sua família.</p>
-            <div className="mini">
-              <Document pet={pet} index={1} />
-              <Document pet={pet} index={3} />
-            </div>
-            <Buy label={"Liberar RG, certidão e 6 bônus por " + price} />
-            <small>{price} • Pagamento único</small>
+            <p>RG, certidão de adoção e mais 6 bônus</p>
+            <Buy label={"Liberar meu kit completo por " + price} />
+            <small>Pagamento único • 8 documentos personalizados</small>
             <button
               className="underline p-3"
               onClick={() => {
+                flip(false);
                 finish(false);
-                location.hash = "criar";
-                document.getElementById("criar")?.scrollIntoView();
+                requestAnimationFrame(() =>
+                  result.current?.closest("dialog")?.scrollTo(0, 0),
+                );
               }}
             >
               Editar dados

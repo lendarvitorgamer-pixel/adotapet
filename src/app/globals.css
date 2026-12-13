@@ -385,7 +385,6 @@ body:has(dialog[open]) {
 }
 #criar {
   background: var(--soft);
-  min-height: 580px;
 }
 .builder {
   gap: 5%;
@@ -489,19 +488,7 @@ form > small {
 .live > p {
   margin: 13px 0;
 }
-.mini {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 12px auto;
-}
-.mini .d1 {
-  width: 20%;
-}
-.mini .d3 {
-  width: 40%;
-  transform: rotate(6deg);
-}
+
 .steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -756,13 +743,11 @@ body > footer small {
   }
   .live {
     order: -1;
-    position: sticky;
-    top: 0;
-    z-index: 2;
+    position: relative;
     padding: 8px;
     background: var(--soft);
   }
-  .live > .paper {
+  .builder:not(.done) .face {
     max-width: 300px;
     margin: auto;
   }
@@ -890,20 +875,11 @@ body > footer small {
 .rail button:focus-visible {
   outline-offset: -4px;
 }
-#criar {
-  min-height: 700px;
-}
 @media (max-width: 760px) {
-  #criar {
-    min-height: 935px;
-  }
   .gridDocs article > button .d1,
   .gridDocs article > button .d2 {
     max-width: 65px;
   }
-}
-.builder form > label:has(input[list]) {
-  grid-column: 1/-1;
 }
 .builder form > label {
   display: flex;
@@ -963,4 +939,99 @@ body > footer small {
 }
 .stage:before {
   bottom: 10%;
+}
+.samples {
+  position: relative;
+  width: 88%;
+  max-width: 430px;
+  aspect-ratio: 2;
+  margin: auto;
+}
+.samples .paper {
+  position: absolute;
+  width: 68%;
+  right: 0;
+  transform: rotate(6deg);
+}
+.samples .paper:last-child {
+  left: 0;
+  bottom: 0;
+  transform: rotate(-5deg);
+}
+#criar .split {
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+}
+#criar .split p {
+  margin: 12px auto 20px;
+  max-width: 380px;
+}
+.editor {
+  width: min(95%, 930px);
+  max-height: 94dvh;
+  padding: 42px 16px 16px;
+  background: var(--soft);
+  overscroll-behavior: contain;
+}
+.editor:has(.done) {
+  width: min(95%, 520px);
+  background: white;
+}
+.editor .close {
+  z-index: 3;
+}
+.editor form {
+  text-align: left;
+}
+.editor .live {
+  background: transparent;
+}
+.sides {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+  gap: 4px;
+}
+.sides button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 18px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.sides [aria-pressed="true"] {
+  background: var(--dark);
+  color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .done .face {
+    animation: turnCard 0.24s ease-out;
+  }
+}
+@keyframes turnCard {
+  from {
+    transform: perspective(800px) rotateY(60deg);
+    opacity: 0.45;
+  }
+}
+@media (max-width: 760px) {
+  .editor {
+    padding: 37px 6px 8px;
+  }
+  .editor .builder form {
+    padding: 10px;
+  }
+  .done .cta {
+    font-size: 15px;
+    padding: 12px 8px;
+  }
+  .editor .live > p {
+    margin: 9px 0;
+  }
+  .editor .live h3 {
+    font-size: 21px;
+  }
 }

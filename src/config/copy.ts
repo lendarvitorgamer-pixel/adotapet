@@ -18,7 +18,7 @@ export const faq = [
   ],
   [
     "Posso ver o RG antes de comprar?",
-    "Sim! Você pode experimentar a prévia gratuitamente.",
+    "Sim! Veja a frente grátis com foto, nome e sobrenome. Após a compra, você completa os dados do verso.",
   ],
   [
     "Como recebo os documentos?",
