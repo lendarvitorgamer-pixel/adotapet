@@ -63,26 +63,28 @@ export function Generator({ save }: { save: (pet: Pet | null) => void }) {
     const selected = input.files?.[0];
     if (!selected) return;
     input.value = "";
-    if (
-      !selected.type.startsWith("image/") ||
-      selected.type === "image/svg+xml" ||
-      selected.size > 10 * 1024 * 1024
-    ) {
-      warn("Escolha uma foto válida de até 10 MB.");
+    if (selected.size > 50 * 1024 * 1024) {
+      warn("Essa foto passa de 50 MB. Escolha outra ou tire uma agora.");
       return;
     }
-    const url = URL.createObjectURL(selected);
+    if (
+      !selected.size ||
+      selected.type === "image/svg+xml" ||
+      /\.svgz?$/i.test(selected.name)
+    ) {
+      warn("Escolha uma foto em JPG, PNG, WebP ou HEIC.");
+      return;
+    }
+    warn("");
     loading(true);
     try {
-      const img = new Image();
-      img.src = url;
-      await img.decode();
+      const { preparePhoto } = await import("../lib/photo");
+      const photo = URL.createObjectURL(await preparePhoto(selected));
       if (pet.photo) URL.revokeObjectURL(pet.photo);
-      update({ photo: url, x: 50, y: 50, zoom: 1 });
+      update({ photo, x: 50, y: 50, zoom: 1 });
       track("PetPhotoSelected");
     } catch {
-      URL.revokeObjectURL(url);
-      warn("Não foi possível abrir a foto. Tente JPG, PNG ou WebP.");
+      warn("Não foi possível abrir essa foto. Tente outra ou use a câmera.");
     } finally {
       loading(false);
     }
@@ -137,7 +139,7 @@ export function Generator({ save }: { save: (pet: Pet | null) => void }) {
           <input
             hidden
             type="file"
-            accept="image/*"
+            accept="image/*,.heic,.heif"
             ref={file}
             onChange={(e) => upload(e.target)}
           />
@@ -159,7 +161,11 @@ export function Generator({ save }: { save: (pet: Pet | null) => void }) {
               Câmera
             </button>
           </div>
-          <small>Até 10 MB • A foto fica só neste navegador.</small>
+          <small role="status">
+            {busy
+              ? "Preparando a foto do seu pet..."
+              : "Escolha uma foto da sua galeria ou tire uma agora. ❤️"}
+          </small>
         </fieldset>
         <fieldset>
           <legend>Escolha a cor do documento</legend>

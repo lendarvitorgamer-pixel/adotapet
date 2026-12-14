@@ -8,7 +8,7 @@ export const links = [
 ];
 export const info = {
   Suporte:
-    "Para experimentar, escolha uma foto de até 10 MB e preencha os dois nomes. Confira também as perguntas frequentes. O atendimento direto estará disponível no lançamento.",
+    "Para experimentar, escolha uma foto da galeria ou tire uma com a câmera e preencha os dois nomes. Confira também as perguntas frequentes. O atendimento direto estará disponível no lançamento.",
   "Política de privacidade":
     "Nesta demonstração, sua foto e os dados do pet ficam na memória do navegador. Ao recarregar a página, a personalização é descartada.",
   "Termos de uso":
