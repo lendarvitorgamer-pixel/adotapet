@@ -43,31 +43,6 @@
   height: 100%;
   object-fit: cover;
 }
-.paper header,
-.paper footer,
-.driver section {
-  display: flex;
-  align-items: center;
-  gap: 3cqw;
-}
-.paper header {
-  font-weight: 800;
-  font-size: 5cqw;
-  padding: 2cqw 4cqw;
-  background: var(--tone, #244670);
-  color: white;
-}
-.paper header span {
-  margin-left: auto;
-  font-size: 2.7cqw;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-.paper footer {
-  justify-content: space-between;
-  font-weight: 700;
-  padding: 1cqw 4cqw;
-}
 .paper dl {
   display: flex;
   flex-wrap: wrap;
@@ -330,24 +305,6 @@
 .veil span {
   font-size: 3.1cqw;
 }
-.driver section {
-  padding: 2.5cqw 4cqw;
-  text-align: left;
-}
-.driver .portrait {
-  width: 27cqw;
-  flex: none;
-  border: 0.7cqw solid white;
-}
-.driver section > div {
-  flex: 1;
-  min-width: 0;
-}
-.driver b {
-  display: block;
-  line-height: 1.07;
-  margin-bottom: 1.4cqw;
-}
 .watermark {
   position: absolute;
   inset: 0;
@@ -452,21 +409,179 @@
   border: 0.18cqw solid #94a9be;
   padding: 1.4cqw;
 }
+/* CNH Pet — a proporção acompanha a largura de impressão de 86 mm. */
 .paper .driver {
-  background: #e3eff9;
-  color: #203a69;
-  border-radius: 3cqw;
+  --ink: #123e3b;
+  --rule: #508976;
+  color: var(--ink);
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  border-bottom: 2cqw dashed #ec974e;
+  border-radius: 2.4cqw;
+  border: 0.36cqw solid var(--rule);
+  background:
+    repeating-radial-gradient(
+      ellipse at 68% 75%,
+      transparent 0 0.8cqw,
+      #2a7a6920 0.88cqw 0.99cqw
+    ),
+    linear-gradient(115deg, #a8d4bc, #f7f5ce 44%, #d4eddf 78%, #a6d7cf);
+  text-align: left;
 }
-.driver header {
-  border-bottom: 1cqw solid #ec974e;
+.driver:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5% -14% -38% 57%;
+  background: repeating-conic-gradient(
+    from 4deg,
+    #22786520 0 1deg,
+    transparent 1deg 3deg
+  );
+  border-radius: 50%;
 }
-.driver b {
+.licenseTitle,
+.licenseBase,
+.licenseClub,
+.licenseCategory strong {
+  display: flex;
+  align-items: center;
+}
+.licenseTitle {
+  height: 12cqw;
+  background: linear-gradient(110deg, #103c3a, #176151 70%, #103c3a);
+  border-bottom: 0.75cqw solid #deae57;
+  padding: 0 3.2cqw;
+  gap: 2.2cqw;
+  color: #fffdef;
+  text-transform: uppercase;
+  font-size: 2.05cqw;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+.licenseTitle > span {
+  display: grid;
+  place-items: center;
+  color: #ffe1a2;
+  width: 8cqw;
+  height: 8cqw;
+  border: 0.65cqw double;
+  border-radius: 50%;
   font-size: 4.7cqw;
 }
-.driver footer {
-  background: #ffdaa8;
+.licenseTitle strong {
+  display: block;
+  letter-spacing: 0.035em;
+  font-size: 3.45cqw;
+  margin-top: 0.3cqw;
+}
+.licenseTitle b {
+  margin-left: auto;
+  letter-spacing: -0.04em;
+  font-size: 5.6cqw;
+  font-weight: 900;
+}
+.licenseTitle em {
+  font-style: normal;
+  color: #ffdc91;
+}
+.licenseBody {
+  margin: 2.2cqw 3.2cqw 0;
+  display: grid;
+  grid-template-columns: 26cqw 1.08fr 1fr;
+  grid-template-rows: 9cqw 7.6cqw 10cqw 8cqw;
+  gap: 1cqw 1.25cqw;
+}
+.licenseBody .portrait {
+  grid-row: 1/-1;
+  aspect-ratio: auto;
+  height: 100%;
+  width: 100%;
+  border: 0.32cqw solid var(--rule);
+  border-radius: 1cqw;
+  outline: 0.35cqw solid #ffffffba;
+}
+.licenseBody > div {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  min-width: 0;
+  border: 0.22cqw solid var(--rule);
+  border-radius: 0.95cqw;
+  padding: 0.48cqw 1.35cqw;
+  background: #fffff694;
+}
+.licenseName,
+.licenseSkill {
+  grid-column: 2/-1;
+}
+.licenseBody span,
+.licenseSignature {
+  text-transform: uppercase;
+  font-weight: 750;
+  letter-spacing: 0.075em;
+  font-size: 1.95cqw;
+  line-height: 1;
+  color: #276052;
+}
+.licenseBody strong {
+  font-size: 3.06cqw;
+  line-height: 1.03;
+  min-width: 0;
+  color: #142e2a;
+}
+.licenseName strong {
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+.licenseId strong {
+  color: #9c3228;
+  letter-spacing: 0.035em;
+}
+.licenseBody .licenseCategory {
+  background: #fff1c3bd;
+  border-color: #a08645;
+}
+.licenseCategory strong {
+  gap: 1cqw;
+}
+.licenseCategory svg {
+  flex: none;
+  font-size: 4.8cqw;
+}
+.licenseBase {
+  padding: 0 3.2cqw;
+  justify-content: space-between;
+  height: 11.4cqw;
+  border-bottom: 1cqw solid var(--ink);
+}
+.licenseSignature {
+  text-align: center;
+  width: 52cqw;
+  font-size: 1.72cqw;
+}
+.licenseSignature b {
+  display: grid;
+  place-items: center;
+  height: 6.5cqw;
+  border-bottom: 0.2cqw solid var(--ink);
+  margin-bottom: 0.4cqw;
+  font:
+    600 5cqw/0.95 "Caveat Variable",
+    cursive;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #193e75;
+}
+.licenseClub {
+  gap: 1.2cqw;
+  font-size: 2.25cqw;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+}
+.licenseClub svg {
+  font-size: 5cqw;
 }
 .paper .vaccines,
 .paper .work {

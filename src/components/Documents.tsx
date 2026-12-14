@@ -149,7 +149,7 @@ function Identity({ pet: p }: Props) {
         {signature}
       </div>
       <span className="caption">Assinatura do titular</span>
-      <div className="strip">RG Pet • Sem validade oficial</div>
+      <div className="strip">RG Pet</div>
     </div>
   );
 }
@@ -201,27 +201,76 @@ function Birth({ pet: p }: Props) {
   );
 }
 function Driver({ pet: p }: Props) {
+  const name = full(p);
+  const category = p.category?.trim() || "Copiloto oficial";
+  const skill = p.skill?.trim() || "Fiscal de janelas";
   return (
     <div className="driver">
-      <header>
-        <Car />
-        CNH PET <span>Clube de passeio</span>
-      </header>
-      <section>
+      <div className="licenseTitle">
+        <span>
+          <Paw />
+        </span>
         <div>
-          <b>{full(p)}</b>
-          <Fields
-            rows={[
-              ["Categoria", p.category || "Copiloto oficial"],
-              ["Habilidade", p.skill || "Fiscal de janelas"],
-              ["Emissão", p.issued || p.date],
-              ["Validade", "Até o fim dos petiscos"],
-            ]}
-          />
+          {brand}
+          <strong>Carteira de Habilitação Pet</strong>
         </div>
+        <b>
+          CNH <em>PET</em>
+        </b>
+      </div>
+      <div className="licenseBody">
         <Photo pet={p} />
-      </section>
-      <footer>{p.id || brand} • Habilitação recreativa</footer>
+        <div className="licenseName">
+          <span>Nome do condutor</span>
+          <strong
+            style={{
+              fontSize: Math.min(4.35, Math.max(2.1, 87 / name.length)) + "cqw",
+            }}
+          >
+            {name}
+          </strong>
+        </div>
+        <div className="licenseId">
+          <span>Nº de registro</span>
+          <strong>{p.id || "ATF • PRÉVIA"}</strong>
+        </div>
+        <div>
+          <span>Emissão</span>
+          <strong>{p.issued || "—"}</strong>
+        </div>
+        <div className="licenseCategory">
+          <span>Categoria</span>
+          <strong
+            style={{ fontSize: Math.min(3.06, 71 / category.length) + "cqw" }}
+          >
+            {category.length <= 22 && <Car />}
+            {category}
+          </strong>
+        </div>
+        <div>
+          <span>Validade</span>
+          <strong>Até o fim dos petiscos</strong>
+        </div>
+        <div className="licenseSkill">
+          <span>Habilidade</span>
+          <strong
+            style={{ fontSize: Math.min(3.06, 78 / skill.length) + "cqw" }}
+          >
+            {skill}
+          </strong>
+        </div>
+      </div>
+      <div className="licenseBase">
+        <div className="licenseSignature">
+          <b style={{ fontSize: Math.min(5.7, 95 / name.length) + "cqw" }}>
+            {name}
+          </b>
+          Assinatura do condutor
+        </div>
+        <div className="licenseClub">
+          <Paw /> Clube de passeio
+        </div>
+      </div>
     </div>
   );
 }

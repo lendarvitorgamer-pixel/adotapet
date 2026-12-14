@@ -45,8 +45,8 @@ export default function Page() {
           ))}
           <small>
             Os documentos possuem caráter recreativo, comemorativo e
-            informativo, sem validade oficial. Não substituem registros
-            governamentais ou documentação veterinária.
+            informativo. Não substituem registros governamentais ou documentação
+            veterinária.
           </small>
         </div>
       </footer>
