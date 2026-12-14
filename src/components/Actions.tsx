@@ -88,7 +88,7 @@ export function Shop({ children }: { children: React.ReactNode }) {
                 // O cadastro também funciona em memória quando o armazenamento local está bloqueado.
               }
               modal.current?.close();
-              router.push("/meu-kit");
+              router.push("/meu-kit-rg");
             }}
           >
             Simular compra e abrir meu kit
