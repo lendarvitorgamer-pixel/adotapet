@@ -37,9 +37,9 @@ export function Photo({ pet }: { pet: Pet }) {
     </span>
   );
 }
-export function Logo() {
+export function Logo({ href = "#inicio" }: { href?: string }) {
   return (
-    <a href="#inicio" className="logo">
+    <a href={href} className="logo">
       <span>
         <Paw />
         <Heart fill="currentColor" />
@@ -48,7 +48,7 @@ export function Logo() {
     </a>
   );
 }
-type Props = { pet: Pet };
+type Props = { pet: Pet; code?: React.ReactNode };
 const full = (p: Pet) => [p.name, p.family].join(" ").trim() || "Seu pet";
 function Fields({ rows }: { rows: [string, string | undefined][] }) {
   return (
@@ -171,7 +171,9 @@ function Adoption({ pet: p }: Props) {
       <p>chegou à nossa casa e passou a fazer parte da nossa família.</p>
       <em>Que nunca falte colo por aqui.</em>
       <span>{[p.city, p.date].filter(Boolean).join(" • ")}</span>
-      <strong className="sign">{p.tutor || "Assinatura da família"}</strong>
+      <strong className="sign">
+        {p.caregivers || p.tutor || "Assinatura da família"}
+      </strong>
       <small>Certidão comemorativa</small>
     </div>
   );
@@ -185,8 +187,8 @@ function Birth({ pet: p }: Props) {
       <b>{full(p)}</b>
       <Fields
         rows={[
-          ["Nascimento", p.birth],
-          ["Local", p.city],
+          ["Nascimento", [p.birth, p.hour].filter(Boolean).join(" • ")],
+          ["Local", p.origin || p.city],
           ["Espécie", p.species],
           ["Sexo", p.sex],
           ["Raça", p.breed],
@@ -210,9 +212,9 @@ function Driver({ pet: p }: Props) {
           <b>{full(p)}</b>
           <Fields
             rows={[
-              ["Categoria", "Copiloto oficial"],
-              ["Habilidade", "Fiscal de janelas"],
-              ["Emissão", p.date],
+              ["Categoria", p.category || "Copiloto oficial"],
+              ["Habilidade", p.skill || "Fiscal de janelas"],
+              ["Emissão", p.issued || p.date],
               ["Validade", "Até o fim dos petiscos"],
             ]}
           />
@@ -259,7 +261,7 @@ function Vaccines({ pet: p }: Props) {
         <Table title="Vacinas" columns="Vacina|Data|Reforço|Obs." />
         <Table title="Vermífugos" columns="Produto|Data|Próxima" />
         <b>Antipulgas • Consultas • Notas</b>
-        <div className="notes" />
+        <div className="notes">{p.note}</div>
       </section>
       <section>
         <Cross />
@@ -270,17 +272,21 @@ function Vaccines({ pet: p }: Props) {
     </div>
   );
 }
-function Tag({ pet: p }: Props) {
+function Tag({ pet: p, code }: Props) {
   return (
     <div className="tags">
       <section>
         <Paw />
         <b>{p.name}</b>
-        <small>Me ajude a voltar</small>
+        <small>{p.tagText || "Me ajude a voltar"}</small>
       </section>
       <section>
-        <QrCode />
-        Leia para contato<small>QR demonstrativo</small>
+        {code ?? (
+          <>
+            <QrCode />
+            Leia para contato<small>QR demonstrativo</small>
+          </>
+        )}
       </section>
     </div>
   );
@@ -292,7 +298,13 @@ function Diploma({ pet: p }: Props) {
       <div>
         <div className="documentTitle">Membro da família</div>
         <b>{full(p)}</b>
-        <p>Um lugar no sofá e no coração da família {p.family}, para sempre.</p>
+        <p>
+          {p.familyText || (
+            <>
+              Um lugar no sofá e no coração da família {p.family}, para sempre.
+            </>
+          )}
+        </p>
         <div className="sign">
           {p.date} <Paw />
         </div>
@@ -316,15 +328,16 @@ function Work({ pet: p }: Props) {
             ["Empresa", "Família " + p.family],
             [
               "Função",
-              p.species === "Gato"
-                ? "Inspetor de caixas"
-                : "Fiscal de geladeira",
+              p.job ||
+                (p.species === "Gato"
+                  ? "Inspetor de caixas"
+                  : "Fiscal de geladeira"),
             ],
             ["Admissão", p.date],
-            ["Salário", "4 petiscos por dia"],
-            ["Benefícios", "Carinho ilimitado"],
+            ["Salário", p.salary || "4 petiscos por dia"],
+            ["Benefícios", p.benefits || "Carinho ilimitado"],
             ["Jornada", "Entre duas sonecas"],
-            ["Experiência", "3 anos"],
+            ["Experiência", p.experience ?? "3 anos"],
           ]}
         />
       </section>
@@ -345,15 +358,17 @@ export function Document({
   index = 0,
   pet = theo,
   preview = false,
+  code,
 }: {
   index?: number;
   pet?: Pet;
   preview?: boolean;
+  code?: React.ReactNode;
 }) {
   const Model = models[index];
   return (
     <div className={"paper d" + index}>
-      <Model pet={pet} />
+      <Model pet={pet} code={code} />
       {preview && (
         <span className="watermark" aria-hidden="true">
           <span>PRÉVIA</span>

@@ -8,6 +8,17 @@ export type Pet = {
   date?: string;
   birth?: string;
   features?: string;
+  hour?: string;
+  category?: string;
+  skill?: string;
+  job?: string;
+  salary?: string;
+  benefits?: string;
+  experience?: string;
+  familyText?: string;
+  note?: string;
+  caregivers?: string;
+  tagText?: string;
   issued?: string;
   origin?: string;
   size?: string;
