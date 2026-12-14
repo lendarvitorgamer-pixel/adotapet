@@ -354,7 +354,13 @@ export function Document({
   return (
     <div className={"paper d" + index}>
       <Model pet={pet} />
-      {preview && <span className="watermark">PRÉVIA</span>}
+      {preview && (
+        <span className="watermark" aria-hidden="true">
+          <span>PRÉVIA</span>
+          <span>PRÉVIA</span>
+          <span>PRÉVIA</span>
+        </span>
+      )}
     </div>
   );
 }

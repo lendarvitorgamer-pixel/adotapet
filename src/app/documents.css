@@ -350,13 +350,30 @@
 }
 .watermark {
   position: absolute;
-  top: 42%;
-  left: 0;
-  right: 0;
-  font-weight: bold;
-  font-size: 11cqw;
-  transform: rotate(-20deg);
-  opacity: 0.13;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  font-weight: 800;
+  font-size: 7.6cqw;
+  letter-spacing: 0.04em;
+  color: #123c37;
+}
+.watermark span {
+  position: absolute;
+  top: 45%;
+  left: 28%;
+  transform: translate(-50%, -50%) rotate(-24deg);
+  opacity: 0.32;
+  -webkit-text-stroke: 0.32cqw white;
+  paint-order: stroke fill;
+}
+.watermark span:nth-child(2) {
+  left: 72%;
+}
+.watermark span:last-child {
+  top: 73%;
+  left: 50%;
+  opacity: 0.22;
 }
 .paper .adoption,
 .paper .birth {
