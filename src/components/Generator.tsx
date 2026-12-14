@@ -175,11 +175,11 @@ export function Generator({ save }: { save: (pet: Pet | null) => void }) {
                   min={i ? 0 : 1}
                   max={i ? 100 : 4}
                   step={i ? 1 : 0.01}
-                  value={key === "y" ? 100 - pet.y : pet[key]}
+                  value={key === "x" ? 100 - pet.x : pet[key]}
                   onChange={(e) => {
                     const value = e.target.valueAsNumber;
-                    // A foto gira 90° no RG. Os controles seguem os eixos da tela.
-                    update({ [key]: key === "y" ? 100 - value : value });
+                    // A foto gira 90° à esquerda no RG. Os controles seguem os eixos da tela.
+                    update({ [key]: key === "x" ? 100 - value : value });
                   }}
                 />
               </label>
