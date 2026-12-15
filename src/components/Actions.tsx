@@ -216,26 +216,3 @@ export function MenuLinks({ links }: { links: string[][] }) {
     </div>
   );
 }
-
-export function GalleryRail({ children }: { children: React.ReactNode }) {
-  const rail = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "320px" },
-    );
-    observer.observe(rail.current!);
-    return () => observer.disconnect();
-  }, []);
-  return (
-    <div ref={rail} className="rail">
-      {visible && children}
-    </div>
-  );
-}

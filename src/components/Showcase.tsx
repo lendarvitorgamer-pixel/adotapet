@@ -1,9 +1,10 @@
 import { Check, Download, FileText, ShoppingBag } from "lucide-react";
 import { docs, steps } from "../config/copy";
 import { testimonials, price, demo } from "../config/site";
-import { theo, examples } from "../lib/pet";
+import { theo } from "../lib/pet";
 import { Document, IdentityBack, Photo } from "./Documents";
-import { Expand, Buy, Offer, GalleryRail } from "./Actions";
+import GalleryRail from "./GalleryRail";
+import { Expand, Buy, Offer } from "./Actions";
 export function Showcase() {
   return (
     <section id="kit" className="wrap section">
@@ -39,16 +40,6 @@ export function Showcase() {
     </section>
   );
 }
-const scenes = [
-  ["RG de Theo", "cena0", 0],
-  ["Certidão emoldurada", "cena1", 1],
-  ["RG na carteira", "cena2", 0],
-  ["Caderneta de Chico", "cena3", 4],
-  ["Tag na coleira", "collar", 5],
-  ["Kit para imprimir", "cena0", 6],
-  ["RG em mãos", "cena6", 0],
-  ["Certidão de Chico", "cena7", 2],
-] as const;
 export function Gallery() {
   return (
     <>
@@ -68,26 +59,8 @@ export function Gallery() {
       )}
       <section className="wrap gallery">
         <h2>Olha como ficam os documentos!</h2>
-        <p>Exemplos ilustrativos • Toque para ampliar</p>
-        <GalleryRail>
-          {scenes.map(([label, photo, index], i) => (
-            <Expand label={label} key={label}>
-              <div className={"scene s" + i}>
-                <img alt={label} src={"/" + photo + ".webp"} loading="lazy" />
-                <Document
-                  index={index}
-                  pet={i === 3 || i === 7 ? examples[2] : theo}
-                />
-                {i === 5 && (
-                  <>
-                    <Document index={1} />
-                    <Document />
-                  </>
-                )}
-              </div>
-            </Expand>
-          ))}
-        </GalleryRail>
+        <p>Conheça alguns pets já oficializados!</p>
+        <GalleryRail />
       </section>
     </>
   );

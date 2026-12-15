@@ -292,66 +292,10 @@ h3 {
   scrollbar-width: thin;
   scrollbar-color: #96b9a4 transparent;
 }
-.rail > button,
 .rail blockquote {
   flex: none;
   width: 23%;
   scroll-snap-align: start;
-}
-.scene {
-  position: relative;
-  overflow: hidden;
-  border-radius: 15px;
-  isolation: isolate;
-}
-.scene img {
-  width: 100%;
-}
-.scene > img {
-  aspect-ratio: 1;
-}
-.scene .paper {
-  position: absolute;
-  left: 20%;
-  bottom: 7%;
-  width: 56%;
-  transform: rotate(-6deg);
-}
-.s1 .paper {
-  width: 44%;
-  top: 8%;
-  left: 31%;
-  transform: none;
-}
-.s2 .paper {
-  width: 39%;
-  left: 9%;
-  bottom: 24%;
-  transform: none;
-  clip-path: inset(0 0 33% 0);
-}
-.s3 .paper {
-  width: 68%;
-  transform: rotate(7deg);
-}
-.s4 .paper {
-  left: 45%;
-  bottom: 14%;
-  width: 42%;
-}
-.s5 .d6 {
-  left: 46%;
-  transform: rotate(8deg);
-  width: 48%;
-}
-.s5 .d1 {
-  left: 7%;
-  width: 33%;
-}
-.s5 .d0 {
-  width: 38%;
-  left: 30%;
-  bottom: 2%;
 }
 dialog {
   margin: auto;
@@ -728,9 +672,7 @@ body > footer small {
     width: 15px;
     right: -5px;
   }
-  .rail > button {
-    width: 63%;
-  }
+
   .builder:not(.done) {
     display: flex;
     flex-direction: column;
@@ -865,18 +807,6 @@ body > footer small {
 .split .bundle {
   align-self: center;
 }
-.s1 .paper {
-  top: 9%;
-  left: 31%;
-}
-.s4 .tags section:first-child {
-  visibility: hidden;
-}
-.s4 .paper {
-  left: 32%;
-  width: 51%;
-  bottom: 12%;
-}
 .rail button:focus-visible {
   outline-offset: -4px;
 }
@@ -893,17 +823,6 @@ body > footer small {
 }
 .gridDocs article > button:has(.contents) {
   grid-template-columns: minmax(0, 1fr);
-}
-.gallery .rail:empty:before {
-  content: "";
-  display: block;
-  width: 23%;
-  aspect-ratio: 1;
-}
-@media (max-width: 760px) {
-  .gallery .rail:empty:before {
-    width: 63%;
-  }
 }
 .stage ol {
   display: flex;
@@ -928,19 +847,6 @@ body > footer small {
   .stage ol {
     display: none;
   }
-}
-.s6 .paper {
-  left: 30%;
-  width: 43%;
-  bottom: 13%;
-  transform: none;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 9% 100%, 11% 84%, 8% 74%, 0 71%);
-}
-.s7 .paper {
-  left: 5%;
-  width: 46%;
-  top: 18%;
-  transform: skewX(-1deg);
 }
 .stage:before {
   bottom: 10%;

@@ -1,0 +1,116 @@
+.gallery > p {
+  color: var(--green);
+  font-weight: 650;
+}
+.photoGallery {
+  color: var(--dark);
+}
+.photoTrack {
+  --gap: 14px;
+  --count: 5;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% + var(--gap)) / var(--count) - var(--gap));
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.photoTrack::-webkit-scrollbar {
+  display: none;
+}
+.photoTrack button {
+  position: relative;
+  scroll-snap-align: start;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--soft);
+  outline-offset: -4px;
+}
+.photoGallery img {
+  width: 100%;
+  aspect-ratio: 192/296;
+  object-fit: contain;
+  filter: contrast(1.03) saturate(0.94);
+}
+.photoTrack button > svg {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border-radius: 50%;
+  background: #fffdf4eb;
+  box-shadow: 0 2px 8px #132a2526;
+}
+.photoControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+.photoControls button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #aacbbb;
+}
+.photoControls button:hover {
+  background: var(--soft);
+}
+.photoControls .photoArrow {
+  color: white;
+  background: var(--green);
+  border: none;
+}
+.photoControls .photoArrow:hover {
+  background: var(--dark);
+}
+.photoGallery dialog {
+  padding: 42px 16px 14px;
+  width: min(94%, 380px);
+}
+.photoGallery dialog img {
+  border-radius: 12px;
+  width: auto;
+  height: min(64dvh, 480px, 115vw);
+  margin: auto;
+}
+.photoGallery small {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+}
+@media (max-width: 1000px) {
+  .photoTrack {
+    --count: 4;
+  }
+}
+@media (max-width: 730px) {
+  .photoTrack {
+    --count: 3;
+  }
+}
+@media (max-width: 520px) {
+  .photoTrack {
+    --count: 2;
+    --gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .photoTrack {
+    scroll-behavior: smooth;
+  }
+  .photoTrack img {
+    transition: transform 0.3s;
+  }
+  .photoTrack button:hover img {
+    transform: scale(1.035);
+  }
+}
