@@ -3,7 +3,7 @@ import { Intro } from "../components/Intro";
 import { Gallery, Showcase, Steps, Pricing } from "../components/Showcase";
 import { Logo } from "../components/Documents";
 import { faq } from "../config/copy";
-import { info, links, demo } from "../config/site";
+import { info, links } from "../config/site";
 export default function Page() {
   return (
     <Shop>
@@ -16,7 +16,6 @@ export default function Page() {
         <Pricing />
         <section id="duvidas" className="section wrap">
           <h2>Ficou alguma dúvida?</h2>
-          <p>{demo}</p>
           {faq.map(([q, a]) => (
             <details key={q}>
               <summary>{q}</summary>

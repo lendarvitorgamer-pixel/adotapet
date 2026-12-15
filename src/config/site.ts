@@ -10,12 +10,12 @@ export const info = {
   Suporte:
     "Para experimentar, escolha uma foto da galeria ou tire uma com a câmera e preencha os dois nomes. Confira também as perguntas frequentes. O atendimento direto estará disponível no lançamento.",
   "Política de privacidade":
-    "A prévia fica na memória da página. Ao abrir o kit, o cadastro e a foto são salvos neste navegador e podem ser vistos por quem usar o mesmo perfil.",
+    "Ao seguir para o pagamento, a prévia pode ser salva neste navegador. A foto e os dados do kit ficam disponíveis para quem usar o mesmo perfil. A Cakto processa o pagamento.",
   "Termos de uso":
-    "Esta versão permite experimentar o gerador gratuitamente. O pagamento ainda é demonstrativo. Os documentos são recreativos e não têm validade oficial.",
+    "A prévia do RG é gratuita. O kit digital é vendido em pagamento único pela Cakto. Os documentos são recreativos e não têm validade oficial.",
 };
 export const company = { email: "", phone: "", address: "", cnpj: "" };
-export const demo = "Demonstração • Pagamento ainda indisponível.";
+export const checkoutUrl = "https://pay.cakto.com.br/j359tqv_1471162";
 export const colors = ["Verde", "Azul", "Rosa"];
 export const action = `Quero meu kit por ${price}`;
 export const testimonials: { name: string; text: string; photo?: string }[] =

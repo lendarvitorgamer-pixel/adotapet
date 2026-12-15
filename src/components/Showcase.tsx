@@ -1,6 +1,6 @@
 import { Check, Download, FileText, ShoppingBag } from "lucide-react";
 import { docs, steps } from "../config/copy";
-import { testimonials, price, demo } from "../config/site";
+import { testimonials, price } from "../config/site";
 import { theo } from "../lib/pet";
 import { Document, IdentityBack, Photo } from "./Documents";
 import GalleryRail from "./GalleryRail";
@@ -109,7 +109,6 @@ export function Steps() {
         ))}
       </div>
       <Buy />
-      <small>{demo}</small>
     </section>
   );
 }

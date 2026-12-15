@@ -1,7 +1,6 @@
 "use client";
 import { useState, useRef, useEffect, createContext, useContext } from "react";
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
 import { Menu, X, ArrowRight, ZoomIn } from "lucide-react";
 import { checkout } from "../lib/checkout";
 import { track } from "../lib/analytics";
@@ -17,14 +16,10 @@ const Order = createContext<{
   buy: () => void;
 }>({ pet: null, save: () => {}, buy: () => {} });
 export function Shop({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
   const [pet, save] = useState<Pet | null>(null);
-  const modal = useRef<HTMLDialogElement>(null);
   const [visible, set] = useState(false);
-  const [notice, show] = useState({ title: "", message: "" });
   function buy() {
-    show(checkout(pet));
-    modal.current?.showModal();
+    void checkout(pet);
   }
   useEffect(() => {
     track("PageView");
@@ -72,32 +67,6 @@ export function Shop({ children }: { children: React.ReactNode }) {
           Quero meu kit
         </button>
       </aside>
-      <dialog ref={modal} aria-label="Pedido">
-        <Close />
-        <h3>{notice.title}</h3>
-        <p>{notice.message}</p>
-        {(process.env.NEXT_PUBLIC_VERCEL_ENV === "preview" ||
-          process.env.NODE_ENV === "development") && (
-          <button
-            className="cta"
-            onClick={async () => {
-              try {
-                const { startKit } = await import("../lib/kit");
-                await startKit(pet);
-              } catch {
-                // O cadastro também funciona em memória quando o armazenamento local está bloqueado.
-              }
-              modal.current?.close();
-              router.push("/meu-kit-rg");
-            }}
-          >
-            Simular compra e abrir meu kit
-          </button>
-        )}
-        <a href="#criar" onClick={() => modal.current?.close()}>
-          Ver prévia gratuita
-        </a>
-      </dialog>
     </Order.Provider>
   );
 }
