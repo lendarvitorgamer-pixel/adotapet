@@ -260,7 +260,7 @@ export default function Kit() {
       ...pet,
       name: pet.name.trim(),
       family: pet.family.trim(),
-      id: pet.id || "ATF " + crypto.randomUUID().slice(0, 8).toUpperCase(),
+      id: pet.id || "OP " + crypto.randomUUID().slice(0, 8).toUpperCase(),
       issued: pet.issued || new Date().toLocaleDateString("pt-BR"),
     };
     setSaved(data);

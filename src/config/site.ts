@@ -1,5 +1,5 @@
 export const price = "R$ 9,90";
-export const brand = "Agora Tenho Família";
+export const brand = "Oficializa Pet";
 export const links = [
   ["O kit", "#kit"],
   ["Como funciona", "#como"],

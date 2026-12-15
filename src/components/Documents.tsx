@@ -232,7 +232,7 @@ function Driver({ pet: p }: Props) {
         </div>
         <div className="licenseId">
           <span>Nº de registro</span>
-          <strong>{p.id || "ATF • PRÉVIA"}</strong>
+          <strong>{p.id || "OP • PRÉVIA"}</strong>
         </div>
         <div>
           <span>Emissão</span>

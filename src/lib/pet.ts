@@ -48,7 +48,7 @@ export const theo: Pet = {
   sex: "Macho",
   tutor: "Ana Pereira",
   city: "São Paulo, SP",
-  id: "ATF 023 014",
+  id: "OP 023 014",
   coat: "Caramelo",
   zoom: 1,
   x: 50,
