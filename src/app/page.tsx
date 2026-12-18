@@ -8,6 +8,16 @@ import { checkoutUrl, info, links } from "../config/site";
 export default function Page() {
   return (
     <Shop>
+      <Script id="utmify-pixel">
+        {`(() => {
+          window.pixelId = "6b24b17a45d407a06acfe2a7";
+          const script = document.createElement("script");
+          script.src = "https://cdn.utmify.com.br/scripts/pixel/pixel.js";
+          script.async = true;
+          script.defer = true;
+          document.head.appendChild(script);
+        })();`}
+      </Script>
       <Script
         src="https://cdn.utmify.com.br/scripts/utms/latest.js"
         data-utmify-prevent-xcod-sck=""
