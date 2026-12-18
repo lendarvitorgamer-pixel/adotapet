@@ -1,4 +1,6 @@
 .paper {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   container-type: inline-size;
   position: relative;
   width: 100%;
