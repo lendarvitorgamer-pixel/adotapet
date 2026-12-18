@@ -92,6 +92,7 @@ export function Generator({ save }: { save: (pet: Pet | null) => void }) {
   return (
     <div className={"builder duo " + (done ? "done" : "")}>
       <form
+        className="pet-preview"
         hidden={done}
         onSubmit={(e) => {
           e.preventDefault();

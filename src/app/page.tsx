@@ -1,12 +1,23 @@
+import Script from "next/script";
 import { Shop, Preview } from "../components/Actions";
 import { Intro } from "../components/Intro";
 import { Gallery, Showcase, Steps, Pricing } from "../components/Showcase";
 import { Logo } from "../components/Documents";
 import { faq } from "../config/copy";
-import { info, links } from "../config/site";
+import { checkoutUrl, info, links } from "../config/site";
 export default function Page() {
   return (
     <Shop>
+      <Script
+        src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+        data-utmify-prevent-xcod-sck=""
+        data-utmify-prevent-subids=""
+        data-utmify-ignore-classes="pet-preview"
+      />
+      {/* A UTMify decora links, enquanto os botões salvam a prévia antes de navegar. */}
+      <a hidden id="checkout-link" href={checkoutUrl}>
+        Checkout
+      </a>
       <main>
         <Intro />
         <Showcase />
