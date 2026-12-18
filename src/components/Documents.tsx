@@ -84,7 +84,7 @@ export function IdentityBack({
     ["Emissão", p.issued],
   ];
   return (
-    <div className="paper">
+    <Paper>
       <div className={"rg back " + p.color + (locked ? " locked" : "")}>
         <div className="strip">{brand}</div>
         <div className="rgName">
@@ -117,7 +117,7 @@ export function IdentityBack({
           {locked ? "Modelo do verso" : "Lei de muito amor"}
         </div>
       </div>
-    </div>
+    </Paper>
   );
 }
 function Identity({ pet: p }: Props) {
@@ -403,6 +403,20 @@ const models = [
   Diploma,
   Work,
 ];
+function Paper({
+  children,
+  index,
+}: {
+  children: React.ReactNode;
+  index?: number;
+}) {
+  return (
+    <div className={index === undefined ? "paper" : "paper d" + index}>
+      <div className="paperContent">{children}</div>
+    </div>
+  );
+}
+
 export function Document({
   index = 0,
   pet = theo,
@@ -416,7 +430,7 @@ export function Document({
 }) {
   const Model = models[index];
   return (
-    <div className={"paper d" + index}>
+    <Paper index={index}>
       <Model pet={pet} code={code} />
       {preview && (
         <span className="watermark" aria-hidden="true">
@@ -425,10 +439,24 @@ export function Document({
           <span>PRÉVIA</span>
         </span>
       )}
-    </div>
+    </Paper>
   );
 }
-export function Bundle({ pet = theo }: { pet?: Pet }) {
+export function Bundle({ pet }: { pet?: Pet }) {
+  if (!pet) {
+    return (
+      <div className="bundle">
+        <img
+          className="bundleImage"
+          src="/kit-theo.webp"
+          alt="Kit de Theo Pereira com RG, certidão de adoção e seis bônus"
+          width={1152}
+          height={896}
+          fetchPriority="high"
+        />
+      </div>
+    );
+  }
   return (
     <div className="bundle" aria-label="RG, certidão e seis bônus">
       <Document index={2} pet={pet} />

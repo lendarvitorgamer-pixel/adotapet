@@ -796,14 +796,6 @@ body > footer small {
 .gridDocs dialog .paper {
   max-height: none;
 }
-.stage .d0 .rg {
-  box-shadow:
-    -0.9cqw -1.6cqw #92bde1,
-    -1.8cqw -3.3cqw #ecafc4;
-}
-.stage .d0 {
-  bottom: 5%;
-}
 .split .bundle {
   align-self: center;
 }

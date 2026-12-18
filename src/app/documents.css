@@ -10,7 +10,21 @@
   overflow-wrap: anywhere;
   filter: drop-shadow(0 3px 4px #3b2c192e);
 }
-.paper > div {
+/* Reduzir a folha inteira mantém a escala mesmo com fonte mínima no WebView.
+   atan2 + tan calculam a razão entre duas larguras sem divisão de unidades. */
+@supports (zoom: tan(atan2(100cqw, 1000px))) {
+  .paperContent {
+    width: 1000px;
+    container-type: inline-size;
+    zoom: tan(atan2(100cqw, 1000px));
+    position: relative;
+  }
+  .kitStage .paperContent {
+    width: 100%;
+    zoom: 1;
+  }
+}
+.paperContent > div {
   font-size: 3.25cqw;
   background: white;
 }
@@ -722,6 +736,15 @@
   aspect-ratio: 1.32;
   position: relative;
   isolation: isolate;
+}
+/* A imagem inclui 24 px de margem transparente em torno de 528 × 400. */
+.bundleImage {
+  position: absolute;
+  width: 109.09%;
+  max-width: none;
+  left: -4.545%;
+  top: -6%;
+  pointer-events: none;
 }
 .bundle > .paper {
   position: absolute;
